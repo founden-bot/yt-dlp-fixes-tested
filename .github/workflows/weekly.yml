@@ -1,0 +1,82 @@
+name: Every fix, every Monday
+
+# Free from start to end: no key is used and nothing is paid for.
+
+on:
+  schedule:
+    - cron: "40 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: weekly
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4]
+    services:
+      tokens:
+        image: brainicism/bgutil-ytdlp-pot-provider
+        ports: ["4416:4416"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -U "yt-dlp[default,deno,curl-cffi]" bgutil-ytdlp-pot-provider
+      - run: python measure.py linux-${{ matrix.machine }}.json
+        env:
+          TOKEN_PROVIDER: "1"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-${{ matrix.machine }}
+          path: linux-${{ matrix.machine }}.json
+
+  others:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+        machine: [1, 2]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -q -U "yt-dlp[default,deno,curl-cffi]"
+      - run: python measure.py ${{ matrix.os }}-${{ matrix.machine }}.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}-${{ matrix.machine }}
+          path: ${{ matrix.os }}-${{ matrix.machine }}.json
+
+  publish:
+    needs: [linux, others]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: found
+          merge-multiple: true
+      - run: |
+          python3 publish.py "$(date -u +%F)" found/*.json
+          git config user.name Suprsonic
+          git config user.email support@suprsonic.ai
+          git add README.md history.csv
+          git commit -m "What each fix got on $(date -u +%F)"
+          git push
+          sed -n '/<!-- results -->/,/<!-- \/results -->/p' README.md >> "$GITHUB_STEP_SUMMARY"
