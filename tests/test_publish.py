@@ -36,6 +36,12 @@ def test_a_fix_that_helps_is_named():
     assert "no fix is needed" in publish.section(date(2026, 12, 4), [machine("Linux", alone=8, again=8, tv=8)])
 
 
+def test_one_video_that_always_arrives_is_named():
+    text = publish.section(date(2026, 12, 4), [machine("Linux", alone=1, again=1, tv=1)])
+    assert f"All 3 downloads that worked were of one video, https://www.youtube.com/watch?v={VIDEOS[0]}," in text
+    assert "seems to work when it does not" not in publish.section(date(2026, 12, 4), [machine("Linux", alone=1, again=1, tv=2)])
+
+
 def test_the_readme_and_the_history_are_brought_up_to_date(tmp_path, monkeypatch):
     shutil.copy(HERE / "README.md", tmp_path)
     monkeypatch.setattr(publish, "HERE", tmp_path)

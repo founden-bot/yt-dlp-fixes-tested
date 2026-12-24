@@ -7,7 +7,7 @@ Eight public videos, asked for with every fix, on GitHub's cloud machines:
 
 <!-- results -->
 
-**24 December 2026, yt-dlp 2026.12.12.** yt-dlp by itself got 12% of the videos, and none of the fixes got clearly more.
+**24 December 2026, yt-dlp 2026.12.12.** yt-dlp by itself got 12% of the videos, and none of the fixes got clearly more. All 80 downloads that worked were of one video, https://www.youtube.com/watch?v=dQw4w9WgXcQ, and the other videos were refused every time: a fix tried on that video alone seems to work when it does not.
 
 | What was tried | Linux, 4 machines | Windows, 2 machines | macOS, 2 machines |
 |---|---|---|---|

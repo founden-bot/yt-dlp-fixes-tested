@@ -36,6 +36,16 @@ def rate(counts: dict[str, Counter]) -> float:
     return sum(counted["arrived"] for counted in counts.values()) / asked if asked else 0.0
 
 
+def only_one(found: list[dict]) -> str:
+    """A sentence when every video that arrived was the same one: a fix tried on that video alone seems to work."""
+    arrived = Counter(video for machine in found for answers in machine["results"].values() for video, answer in answers.items() if answer == "arrived")
+    if len(arrived) != 1:
+        return ""
+    video, times = arrived.most_common(1)[0]
+    return (f" All {times} downloads that worked were of one video, https://www.youtube.com/watch?v={video}, and the other videos were refused every time: "
+            "a fix tried on that video alone seems to work when it does not.")
+
+
 def said(day: date) -> str:
     return f"{day.day} {day:%B %Y}"
 
@@ -66,7 +76,7 @@ def section(day: date, found: list[dict]) -> str:
     words = ", ".join(f"{times} times \"{what}\"" for what, times in refusals.most_common(4))
     clouds = Counter(machine.get("cloud") or "an owner that could not be read" for machine in found)
     versions = ", ".join(sorted({machine["yt_dlp"] for machine in found}))
-    return "\n".join([START, "", f"**{said(day)}, yt-dlp {versions}.** {verdict}", "", *table, "",
+    return "\n".join([START, "", f"**{said(day)}, yt-dlp {versions}.** {verdict}{only_one(found)}", "", *table, "",
                       f"What YouTube said instead of a video: {words or 'nothing, every video arrived'}.", "",
                       "The machines asked from addresses of " + ", ".join(f"{cloud} ({count})" for cloud, count in clouds.most_common()) + ".",
                       "", END])
