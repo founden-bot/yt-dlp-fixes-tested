@@ -52,7 +52,8 @@ def ask(video: str, extra: list[str]) -> str:
                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
         except subprocess.TimeoutExpired:
             return "no answer in 90 seconds"
-        if not done.returncode and any(file.stat().st_size for file in Path(folder).iterdir()):
+        # A site can answer with a few bytes in the file's place, and yt-dlp calls that a finished download too.
+        if not done.returncode and any(file.stat().st_size > 5000 for file in Path(folder).iterdir()):
             return "arrived"
     said = " ".join(line for line in done.stderr.splitlines() if line.startswith("ERROR"))
     return next((known for known in KNOWN if known in said), said[:120] or "no file")
