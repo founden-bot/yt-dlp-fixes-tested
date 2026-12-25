@@ -28,6 +28,8 @@ The machines asked from addresses of Microsoft Corporation (8).
 
 <!-- /results -->
 
+**Another library than yt-dlp?** pytube, ytdl-core, youtubei.js, youtube-transcript-api, YoutubeExplode and ten more are tried every day in [youtube-library-status](https://github.com/founden-bot/youtube-library-status).
+
 Every week so far is in [history.csv](history.csv), and each machine's own answers are in
 [the runs](https://github.com/founden-bot/yt-dlp-fixes-tested/actions/workflows/weekly.yml).
 
