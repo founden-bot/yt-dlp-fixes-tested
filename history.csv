@@ -25,3 +25,21 @@ date,yt_dlp,system,tried,arrived,asked
 2026-12-24,2026.12.12,macOS,--extractor-args youtube:player_client=web_embedded,2,16
 2026-12-24,2026.12.12,Windows,--extractor-args youtube:player_client=web_embedded,2,16
 2026-12-24,2026.12.12,Linux,bgutil-ytdlp-pot-provider,4,32
+2026-12-28,2026.12.12,Linux,yt-dlp by itself,6,64
+2026-12-28,2026.12.12,Windows,yt-dlp by itself,4,32
+2026-12-28,2026.12.12,Linux,--extractor-args youtube:player_client=mweb,3,32
+2026-12-28,2026.12.12,Windows,--extractor-args youtube:player_client=mweb,2,16
+2026-12-28,2026.12.12,Linux,bgutil-ytdlp-pot-provider with player_client=mweb,3,32
+2026-12-28,2026.12.12,Linux,--extractor-args youtube:player_client=web_safari,3,32
+2026-12-28,2026.12.12,Windows,--extractor-args youtube:player_client=web_safari,2,16
+2026-12-28,2026.12.12,Linux,--extractor-args youtube:player_client=web_embedded,3,32
+2026-12-28,2026.12.12,Windows,--extractor-args youtube:player_client=web_embedded,2,16
+2026-12-28,2026.12.12,Linux,--extractor-args youtube:player_client=android_vr,3,32
+2026-12-28,2026.12.12,Windows,--extractor-args youtube:player_client=android_vr,2,16
+2026-12-28,2026.12.12,Linux,bgutil-ytdlp-pot-provider,3,32
+2026-12-28,2026.12.12,Linux,--extractor-args youtube:player_client=ios,3,32
+2026-12-28,2026.12.12,Windows,--extractor-args youtube:player_client=ios,2,16
+2026-12-28,2026.12.12,Linux,--impersonate chrome,3,32
+2026-12-28,2026.12.12,Windows,--impersonate chrome,2,16
+2026-12-28,2026.12.12,Linux,--extractor-args youtube:player_client=tv,3,32
+2026-12-28,2026.12.12,Windows,--extractor-args youtube:player_client=tv,2,16

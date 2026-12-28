@@ -7,24 +7,24 @@ Eight public videos, asked for with every fix, on GitHub's cloud machines:
 
 <!-- results -->
 
-**24 December 2026, yt-dlp 2026.12.12.** yt-dlp by itself got 12% of the videos, and none of the fixes got clearly more. All 80 downloads that worked were of one video, https://www.youtube.com/watch?v=dQw4w9WgXcQ, and the other videos were refused every time: a fix tried on that video alone seems to work when it does not.
+**28 December 2026, yt-dlp 2026.12.12.** yt-dlp by itself got 10% of the videos, and none of the fixes got clearly more. All 51 downloads that worked were of one video, https://www.youtube.com/watch?v=dQw4w9WgXcQ, and the other videos were refused every time: a fix tried on that video alone seems to work when it does not.
 
-| What was tried | Linux, 4 machines | Windows, 2 machines | macOS, 2 machines |
-|---|---|---|---|
-| yt-dlp by itself | 8 of 64 | 4 of 32 | 4 of 32 |
-| `--extractor-args youtube:player_client=tv` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `--extractor-args youtube:player_client=mweb` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `--extractor-args youtube:player_client=web_embedded` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `--extractor-args youtube:player_client=web_safari` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `--extractor-args youtube:player_client=android_vr` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `--extractor-args youtube:player_client=ios` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `--impersonate chrome` | 4 of 32 | 2 of 16 | 2 of 16 |
-| `bgutil-ytdlp-pot-provider` | 4 of 32 | not tried | not tried |
-| `bgutil-ytdlp-pot-provider with player_client=mweb` | 4 of 32 | not tried | not tried |
+| What was tried | Linux, 4 machines | Windows, 2 machines |
+|---|---|---|
+| yt-dlp by itself | 6 of 64 | 4 of 32 |
+| `--extractor-args youtube:player_client=tv` | 3 of 32 | 2 of 16 |
+| `--extractor-args youtube:player_client=mweb` | 3 of 32 | 2 of 16 |
+| `--extractor-args youtube:player_client=web_embedded` | 3 of 32 | 2 of 16 |
+| `--extractor-args youtube:player_client=web_safari` | 3 of 32 | 2 of 16 |
+| `--extractor-args youtube:player_client=android_vr` | 3 of 32 | 2 of 16 |
+| `--extractor-args youtube:player_client=ios` | 3 of 32 | 2 of 16 |
+| `--impersonate chrome` | 3 of 32 | 2 of 16 |
+| `bgutil-ytdlp-pot-provider` | 3 of 32 | not tried |
+| `bgutil-ytdlp-pot-provider with player_client=mweb` | 3 of 32 | not tried |
 
-What YouTube said instead of a video: 556 times "not a bot", 4 times "HTTP Error 403".
+What YouTube said instead of a video: 356 times "not a bot", 8 times "ERROR: [youtube] jNQXAC9IVRw: Video unavailable. This content isn’t available.", 8 times "ERROR: [youtube] aqz-KE-bpKQ: Video unavailable. This content isn’t available.", 8 times "Requested format is not available".
 
-The machines asked from addresses of Microsoft Corporation (8).
+The machines asked from addresses of Microsoft Corporation (5), Amazon.com, Inc. (1).
 
 <!-- /results -->
 
