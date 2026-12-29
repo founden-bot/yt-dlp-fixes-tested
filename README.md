@@ -64,7 +64,7 @@ yt-dlp "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 ```
 
 [A key](https://suprsonic.ai/get-api-key?utm_source=yt-dlp-fixes-tested&utm_medium=readme) comes with 25 free credits and needs no card. A refused video costs 3
-credits, its sound 2, and one YouTube gives your server costs nothing. 500 credits are $9 once and do not expire.
+credits, its sound 2, and one YouTube gives your server costs nothing. 500 credits are $9 once, valid for 12 months.
 
 In a GitHub workflow, a notebook or AWS Lambda: [download-video-action](https://github.com/founden-bot/download-video-action),
 [video-downloader-colab](https://github.com/founden-bot/video-downloader-colab), [yt-dlp-aws-lambda](https://github.com/founden-bot/yt-dlp-aws-lambda).
